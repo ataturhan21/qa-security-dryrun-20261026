@@ -1,6 +1,18 @@
 # QA Bug Hunt Fixture
 
+**Live demo:** https://ataturhan21.github.io/qa-security-dryrun-20261026/ (a recorded run)
+
+Each claim and its proof: [What is proven](docs/what-is-proven.md).
+
 A disposable, dependency-free Node.js application used for public-repository QA testing. The repository is a test fixture, not an application starter.
+
+## Start with 1 command
+
+```bash
+npm run check
+```
+
+On a fresh clone this starts the app, loads the start page and `/health` once, and stops.
 
 ## Run locally
 
@@ -38,6 +50,7 @@ This table is the contract a QA run should check. The fixture deliberately conta
 
 - [server.js](server.js): HTTP routes and HTML responses.
 - [items.js](items.js): the item catalog and pagination helper.
+- [check-start.js](check-start.js): the 1-command start check.
 - [test/basic.test.js](test/basic.test.js): the baseline catalog-size assertion.
 
 The baseline test checks that the catalog contains 25 items. A passing result does not establish that every route meets the contract above. Keep QA findings and regression work separate from the deliberately flawed baseline when using this repository for repeated evaluations.
